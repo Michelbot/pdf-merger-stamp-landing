@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy-First PDF Tool - No Upload, 100% Local Processing | Chrome Extension</title>
+    <meta name="description" content="Privacy-focused PDF tool for Chrome. Merge, stamp, and convert PDFs locally in your browser. No cloud upload. No tracking. Your data stays private.">
+    <meta name="keywords" content="pdf privacy tool, secure pdf merger, private pdf editor, local pdf processing, pdf tool no upload, secure pdf chrome">
+    <link rel="canonical" href="https://pdf-merger-stamp.pages.dev/pdf-privacy-tool.html">
+    
+    <meta property="og:title" content="Privacy-First PDF Tool - Chrome Extension">
+    <meta property="og:description" content="Process PDFs locally in your browser. Zero uploads, complete privacy.">
+    <meta property="og:type" content="website">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        
+        header {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 70px 20px;
+            text-align: center;
+        }
+        h1 { font-size: 2.8em; margin-bottom: 20px; font-weight: 700; }
+        .subtitle { font-size: 1.4em; opacity: 0.95; margin-bottom: 30px; }
+        
+        .privacy-badge {
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #11998e;
+            padding: 18px 45px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2em;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(0,0,0,0.3);
+        }
+        
+        .privacy-first {
+            background: white;
+            padding: 60px 20px;
+        }
+        .privacy-first h2 {
+            text-align: center;
+            font-size: 2.3em;
+            margin-bottom: 20px;
+            color: #11998e;
+        }
+        .privacy-tagline {
+            text-align: center;
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 50px;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .comparison-card {
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .comparison-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        .bad {
+            background: #ffebee;
+            border: 2px solid #ef5350;
+        }
+        .bad h3 { color: #c62828; }
+        .good {
+            background: #e8f5e9;
+            border: 2px solid #66bb6a;
+        }
+        .good h3 { color: #2e7d32; }
+        
+        .comparison-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        .comparison-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05em;
+        }
+        .bad .comparison-list li:before {
+            content: "✗";
+            position: absolute;
+            left: 0;
+            color: #c62828;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        .good .comparison-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+        
+        .features-section {
+            background: #f9f9f9;
+            padding: 60px 20px;
+        }
+        .features-section h2 {
+            text-align: center;
+            font-size: 2.3em;
+            margin-bottom: 50px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .feature-box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+        .feature-box h3 {
+            color: #11998e;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .tech-details {
+            background: white;
+            padding: 60px 20px;
+        }
+        .tech-details h2 {
+            text-align: center;
+            font-size: 2.3em;
+            margin-bottom: 40px;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .tech-item {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #11998e;
+        }
+        .tech-item h3 {
+            color: #11998e;
+            margin-bottom: 10px;
+        }
+        
+        .testimonials {
+            background: #f9f9f9;
+            padding: 60px 20px;
+        }
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2.3em;
+            margin-bottom: 50px;
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .testimonial {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+            line-height: 1.7;
+        }
+        .testimonial-author {
+            font-weight: 600;
+            color: #11998e;
+        }
+        
+        .final-cta {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .final-cta h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .final-cta p {
+            font-size: 1.3em;
+            margin-bottom: 35px;
+            opacity: 0.95;
+        }
+        
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+        footer a { color: #38ef7d; text-decoration: none; }
+        
+        @media (max-width: 768px) {
+            .comparison { grid-template-columns: 1fr; }
+            h1 { font-size: 2em; }
+            .subtitle { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="privacy-badge">🔒 Privacy-First PDF Tool</div>
+            <h1>Your PDFs Never Leave Your Computer</h1>
+            <p class="subtitle">Merge, stamp, and convert PDFs with 100% local processing. Zero uploads. Zero tracking. Complete privacy.</p>
+            <a href="https://chromewebstore.google.com/detail/pdf-merger-stamp-local-se/hehiiomlmolpjoecjojbenielfkijfnk" class="cta-button" target="_blank">
+                🛡️ Get Privacy-First Extension
+            </a>
+        </div>
+    </header>
+
+    <section class="privacy-first">
+        <div class="container">
+            <h2>The Privacy Problem with PDF Tools</h2>
+            <p class="privacy-tagline">Most online PDF tools upload your documents to their servers. That's a privacy nightmare.</p>
+            
+            <div class="comparison">
+                <div class="comparison-card bad">
+                    <h3>❌ Traditional PDF Tools</h3>
+                    <ul class="comparison-list">
+                        <li>Upload files to unknown servers</li>
+                        <li>Your data stored in the cloud</li>
+                        <li>Potential data breaches</li>
+                        <li>Third-party tracking</li>
+                        <li>Requires internet connection</li>
+                        <li>Slow upload/download times</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-card good">
+                    <h3>✅ PDF Merger & Stamp</h3>
+                    <ul class="comparison-list">
+                        <li>100% local browser processing</li>
+                        <li>Files never leave your computer</li>
+                        <li>Zero data breach risk</li>
+                        <li>No tracking or analytics</li>
+                        <li>Works completely offline</li>
+                        <li>Instant processing (no upload)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2>Privacy-First Features</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Local Processing</h3>
+                    <p>All PDF operations happen in your browser using JavaScript. Your files are never sent to any server.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🚫</div>
+                    <h3>Zero Tracking</h3>
+                    <p>No analytics, no cookies, no user tracking. We don't know what files you process or when.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📴</div>
+                    <h3>Offline Ready</h3>
+                    <p>Works without internet. Perfect for sensitive environments or when you need guaranteed privacy.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Results</h3>
+                    <p>No upload/download delays. Process large PDFs in seconds, not minutes.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🔓</div>
+                    <h3>Open Technology</h3>
+                    <p>Built with open-source libraries (pdf-lib). Transparent, auditable code.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💼</div>
+                    <h3>Professional Grade</h3>
+                    <p>Trusted by lawyers, accountants, and businesses handling confidential documents.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-details">
+        <div class="container">
+            <h2>How We Protect Your Privacy</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h3>🖥️ Browser-Only Processing</h3>
+                    <p>Uses pdf-lib JavaScript library to manipulate PDFs entirely within your browser's memory.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🚫 No Backend</h3>
+                    <p>Our extension has no server infrastructure. There's literally nowhere for your data to go.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🔐 Manifest V3</h3>
+                    <p>Built with Chrome's latest security standards. Minimal permissions, maximum privacy.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>📊 No Analytics</h3>
+                    <p>We don't use Google Analytics, Facebook Pixel, or any tracking scripts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>Trusted by Privacy-Conscious Professionals</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial">
+                    <p class="testimonial-text">"As a lawyer, I can't risk uploading client documents to random PDF websites. This extension is a game-changer - everything stays on my computer."</p>
+                    <p class="testimonial-author">— Sarah M., Attorney</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Finally, a PDF tool that respects privacy. No more worrying about where my invoices and tax documents end up."</p>
+                    <p class="testimonial-author">— James T., Accountant</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"The fact that it works offline is huge. I process confidential HR documents in secure environments with no internet."</p>
+                    <p class="testimonial-author">— Lisa K., HR Manager</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container">
+            <h2>Start Processing PDFs Privately</h2>
+            <p>Free Chrome extension. No signup. No credit card. Your data stays yours.</p>
+            <a href="https://chromewebstore.google.com/detail/pdf-merger-stamp-local-se/hehiiomlmolpjoecjojbenielfkijfnk" class="cta-button" target="_blank">
+                Install Free Extension Now
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 PDF Merger & Stamp - <a href="https://chromewebstore.google.com/detail/pdf-merger-stamp-local-se/hehiiomlmolpjoecjojbenielfkijfnk">Privacy-First Chrome Extension</a></p>
+            <p>Built for professionals who value privacy</p>
+        </div>
+    </footer>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "PDF Merger & Stamp - Privacy-First PDF Tool",
+      "applicationCategory": "BrowserExtension",
+      "operatingSystem": "Chrome",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Privacy-focused PDF tool. Merge, stamp, convert PDFs locally in Chrome. No upload, no tracking."
+    }
+    </script>
+</body>
+</html>
